@@ -61,6 +61,8 @@ pnpm --filter web dev                       # http://localhost:3000
   `0x7d609bac9b87fcc37e389e2f25d3dd272919dfaebd9687736d71435e940d2b6a`
 - Replay of the same proof: **rejected on-chain** (nullifier already spent).
 
+**Source verification (Sourcify, `exact_match`):** Registry, Verifier, NullifierRegistry, UltraVerifier, dan OpenFourAdapter — semuanya terverifikasi (https://repo.sourcify.dev, chain 97).
+
 To redeploy:
 ```bash
 cd packages/contracts
