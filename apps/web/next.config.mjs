@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
+const isStaticExport = !!process.env.STATIC_EXPORT;
 const nextConfig = {
   reactStrictMode: true,
+  ...(isStaticExport
+    ? {
+        output: "export",
+        basePath: "/veillaunch",
+        images: { unoptimized: true },
+        trailingSlash: true,
+      }
+    : {}),
   // Guarded optional dependency: packages/zk-client is built concurrently by
   // another agent. The app compiles standalone; zkClient.ts resolves it
   // dynamically at runtime and degrades gracefully if it is missing.
