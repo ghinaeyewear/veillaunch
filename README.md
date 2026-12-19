@@ -46,8 +46,22 @@ cd packages/circuits && nargo test && nargo compile
 pnpm --filter web dev                       # http://localhost:3000
 ```
 
-### Deploy to BNB testnet (chain 97)
+### Deploy to BNB testnet (chain 97) — DEPLOYED ✅
 
+| Contract | Address (BNB testnet, 97) |
+|---|---|
+| VeilLaunchRegistry | `0x870c6B1f3668b73D54e3eB3918D23F217B8dEB57` |
+| VeilLaunchVerifier | `0xCf8233059a89fDf5af22b2399203f15E50B7c6d5` |
+| NullifierRegistry | `0x893e2C38c2deCB0275f16DF87Da6A6D316f474a8` |
+| UltraVerifier (real bb UltraHonk) | `0x22dD00F50A50260f13a8EFE93a01941938dB13Cc` |
+| OpenFourAdapter | `0x9E3a9e9b64028952A6f997f6A55Fd46287b055B6` |
+
+**Live on-chain proof (real tx hashes, testnet.bscscan.com):**
+- Real bb-generated UltraHonk proof verified on-chain via `VeilLaunchVerifier.verifyProof` for campaign 7:
+  `0x7d609bac9b87fcc37e389e2f25d3dd272919dfaebd9687736d71435e940d2b6a`
+- Replay of the same proof: **rejected on-chain** (nullifier already spent).
+
+To redeploy:
 ```bash
 cd packages/contracts
 export PRIVATE_KEY=<funded BSC testnet key>   # NEVER mainnet, never commit
