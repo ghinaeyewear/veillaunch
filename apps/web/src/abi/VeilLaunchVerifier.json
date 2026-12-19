@@ -1,0 +1,37 @@
+[
+  {
+    "type": "function",
+    "name": "verifyProof",
+    "stateMutability": "nonpayable",
+    "inputs": [
+      { "name": "campaignId", "type": "uint256" },
+      { "name": "merkleRoot", "type": "bytes32" },
+      { "name": "nullifier", "type": "bytes32" },
+      { "name": "proof", "type": "bytes" }
+    ],
+    "outputs": [{ "name": "ok", "type": "bool" }]
+  },
+  {
+    "type": "function",
+    "name": "isNullifierSpent",
+    "stateMutability": "view",
+    "inputs": [{ "name": "campaignId", "type": "uint256" }, { "name": "nullifier", "type": "bytes32" }],
+    "outputs": [{ "name": "", "type": "bool" }]
+  },
+  {
+    "type": "function",
+    "name": "isRootKnown",
+    "stateMutability": "view",
+    "inputs": [{ "name": "merkleRoot", "type": "bytes32" }],
+    "outputs": [{ "name": "", "type": "bool" }]
+  },
+  {
+    "type": "event",
+    "name": "ProofVerified",
+    "inputs": [
+      { "name": "campaignId", "type": "uint256", "indexed": true },
+      { "name": "nullifier", "type": "bytes32", "indexed": true },
+      { "name": "participantCommitment", "type": "bytes32", "indexed": true }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+node_modules/
+target/
+cache/
+out/
+.env
+*.env.local
+apps/web/.next/
